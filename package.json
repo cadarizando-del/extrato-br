@@ -1,0 +1,40 @@
+{
+  "name": "extrato-br",
+  "version": "0.1.0",
+  "description": "Lê extratos bancários brasileiros (OFX e CSV) e categoriza as movimentações. Sem dependências, roda no navegador e no Node.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "extrato-br": "./dist/cli.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "exemplo": "npm run build && node exemplos/exemplo.mjs",
+    "prepare": "tsc",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "keywords": ["ofx", "csv", "extrato", "banco", "brasil", "pix", "categorizacao", "financas", "contabilidade"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cadarizando-del/extrato-br.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
